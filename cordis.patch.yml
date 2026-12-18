@@ -1,0 +1,8 @@
+# Bundle layer of dsh-offline-transfer.
+#
+# One Host row serves the authenticated transfer routes and the
+# `offline_transfer` agent tool. The package's client half adds the
+# "离线资源" sidebar page for offline and online computers.
+- insert:
+    - id: offline-transfer
+      name: dsh-offline-transfer

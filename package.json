@@ -1,0 +1,60 @@
+{
+  "name": "dsh-offline-transfer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Move Python wheels, executables, libraries and other download resources to an offline DSH device through signed request/result bundles, standalone download scripts and a paired online processing page. · 通过请求/结果资源包、独立下载脚本和配对的联网处理页面，把 Python 包、exe、库等联网资源安全地转移到离线的 DSH 设备。",
+  "main": "index.js",
+  "license": "MIT",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "offline",
+    "air-gap",
+    "transfer"
+  ],
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=22.19",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "win32",
+        "linux",
+        "darwin",
+        "wsl"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  }
+}

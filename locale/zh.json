@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "离线资源接力",
+    "description": "在断网 DSH 设备与联网电脑之间接力 Python 包、exe、库和任意 HTTP(S) 文件。离线设备上，会话中的联网下载失败后，DSH 可调用 offline_transfer 工具（或在侧栏「离线资源」查看）把需求生成请求包：包含机器可读清单 manifest.json、文件列表 files.txt、中文说明 README.md、Windows PowerShell 下载脚本 download.ps1 / run-download.cmd，以及 Linux/macOS 使用的 download.sh / download.py。把请求 ZIP 复制到联网电脑，可用联网 DSH 的「离线资源」→「联网设备」导入并下载导出，也可在 Windows 上直接双击 run-download.cmd、在 Linux/macOS 上运行 download.sh 生成 downloaded 文件夹；Python 包通过 pip 按目标平台下载 wheel（含依赖闭包），直接 URL 会校验可选的 SHA-256。再把结果 ZIP 或 downloaded 文件夹复制回离线设备，在「离线资源」→「离线设备」导入，插件会逐文件校验 SHA-256 和大小，把文件放到本机目录，并向 DSH 提供本地绝对路径和离线 pip 安装命令。工具还会在工具输出出现 DNS、连接被拒绝、超时等网络失败特征时，向模型附加一条有频率限制的提醒，但不会自行提交请求。默认数据目录为 ~/dsh-offline-transfer（插件配置 storageDir 可改），收件箱为 inbox，生成包在 outbox，已导入结果在 downloads。限制：Python 条目只下载预编译 wheel，不构建源码包；ZIP 使用经典格式（单文件与单包需小于 4 GB）；不自动安装下载到的 Python 包或运行 exe；插件不提供端到端加密，请通过可信介质传输。"
+  }
+}
